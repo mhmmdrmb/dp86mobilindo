@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DP86Mobilindo</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">DP86Mobilindo 🚗</a>
+
+        <div class="ms-auto">
+            {% if session.get("login") %}
+                <a href="/tambah" class="btn btn-success">+ Tambah Mobil</a>
+                <a href="/logout" class="btn btn-danger">Logout</a>
+            {% else %}
+                <a href="/login" class="btn btn-warning">Login Admin</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="bg-dark text-white text-center p-5">
+    <h1 class="fw-bold">Showroom Mobil DP86Mobilindo</h1>
+    <p>Temukan mobil impian Anda dengan harga terbaik</p>
+</div>
+
+<!-- KATALOG -->
+<div class="container mt-4">
+    <div class="row">
+        {% for m in data %}
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+
+                <!-- GAMBAR -->
+                {% if m.gambar %}
+                    <img src="{{ url_for('static', filename='images/' + m.gambar) }}" class="card-img-top">
+                {% else %}
+                    <img src="https://via.placeholder.com/300" class="card-img-top">
+                {% endif %}
+
+                <!-- ISI CARD -->
+                <div class="card-body">
+                    <h5 class="card-title">{{ m.nama_mobil }}</h5>
+                    <p class="text-danger fw-bold">{{ m.harga | rupiah }}</p>
+                    <p>{{ m.merk }} | {{ m.tahun }}</p>
+                    <p>{{ m.deskripsi }}</p>
+
+                    <!-- TOMBOL UTAMA -->
+                    <a href="/detail/{{ m.id }}" class="btn btn-primary w-100 mb-2">Detail / Simulasi</a>
+
+                    {% if session.get("login") %}
+                        <a href="/edit/{{ m.id }}" class="btn btn-warning w-100 mb-2">Edit</a>
+                        <a href="/hapus/{{ m.id }}" 
+                           class="btn btn-danger w-100"
+                           onclick="return confirm('Yakin ingin menghapus data ini?')">
+                           Hapus
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detail Mobil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card-detail {
+            border-radius: 15px;
+        }
+
+        .img-mobil {
+            border-radius: 10px;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <a href="/" class="btn btn-secondary mb-3">← Kembali</a>
+
+    <div class="card shadow p-4 card-detail">
+
+        <div class="row">
+
+            <!-- GAMBAR -->
+            <div class="col-md-6">
+                {% if m.gambar %}
+                    <img src="{{ url_for('static', filename='images/' + m.gambar) }}" class="img-fluid img-mobil">
+                {% else %}
+                    <img src="https://via.placeholder.com/500" class="img-fluid img-mobil">
+                {% endif %}
+            </div>
+
+            <!-- DETAIL -->
+            <div class="col-md-6">
+                <h2>{{ m.nama_mobil }}</h2>
+                <h3 class="text-danger">{{ m.harga | rupiah }}</h3>
+
+                <p><b>Merk:</b> {{ m.merk }}</p>
+                <p><b>Tahun:</b> {{ m.tahun }}</p>
+                <p>{{ m.deskripsi }}</p>
+
+                <!-- LEASING -->
+                <div class="box">
+                    <h5>Rekomendasi Leasing</h5>
+                    <p><b>Clipan Finance</b></p>
+                    <p class="text-muted">
+                        Konsumen bebas memilih leasing sesuai kebutuhan.
+                    </p>
+                </div>
+
+                <!-- LAYANAN -->
+                <div class="box">
+                    <h5>Layanan Tambahan</h5>
+                    <ul>
+                        <li>
+                            <b>Tukar tambah kendaraan</b><br>
+                            Konsumen dapat menukarkan kendaraan lama dengan unit yang tersedia di showroom.
+                        </li>
+                        <li>
+                            <b>Pengurusan BBN</b><br>
+                            Showroom membantu proses balik nama kendaraan.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- SIMULASI -->
+                <div class="box">
+                    <h5>Simulasi Kredit (Estimasi)</h5>
+
+                    <form method="POST">
+                        <div class="mb-2">
+                            <label>DP (%)</label>
+                            <input type="number" name="dp" class="form-control" placeholder="Contoh: 20">
+                        </div>
+
+                        <div class="mb-2">
+                            <label>Tenor</label>
+                            <select name="tenor" class="form-control">
+                                <option value="12">1 Tahun</option>
+                                <option value="24">2 Tahun</option>
+                                <option value="36">3 Tahun</option>
+                                <option value="48">4 Tahun</option>
+                                <option value="60">5 Tahun</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-success mt-2 w-100">Hitung Estimasi</button>
+                    </form>
+
+                    {% if hasil %}
+                    <hr>
+                    <p>DP: {{ hasil.dp | rupiah }}</p>
+                    <p>Sisa: {{ hasil.sisa | rupiah }}</p>
+
+                    <h5 class="text-danger">
+                        Cicilan: {{ hasil.cicilan | rupiah }} / bulan
+                    </h5>
+                    {% endif %}
+
+                    <!-- DISCLAIMER -->
+                    <div class="alert alert-warning mt-3">
+                        Simulasi ini hanya estimasi. Perhitungan final mengikuti kebijakan leasing yang dipilih.
+                    </div>
+                </div>
+
+                <!-- TOMBOL AKSI -->
+                <a href="#" class="btn btn-warning w-100 mt-3">
+                    Ajukan Tukar Tambah
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
